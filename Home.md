@@ -61,6 +61,36 @@ Hacky as fk, I would recommend editing maps.h for this just to be sure whats hap
 function to read radio transmitted commands and triggering necessary external functions, I use this to read control from W220 steering wheel.
 
 ### core.cpp
+#### switchGearStart
+Beginning of gear shift, sets environment accordingly and sets preShift-phase good to go.
+
+#### doPreShift
+First phase of actual shift, in here we can for example, retard ignition, or drop (and wait) boost pressure to drop to wanted target before continuing.
+
+Flags next shift phase good to go.
+
+#### doShift
+Actuates solenoids based on calculated values in relation to engine load and atf oil temperature.
+
+Flags post shift good to go.
+
+#### doPostShift
+Currently does not do anything but clears environment state, could be set to do anything needed after every shift.
+
+#### switchGearStop
+function for stopping main shift phase, resetting solenoid states.
+
+#### gearchangeUp
+function to handle gear number logic upwards and kicking switchGearStart to proceed with shifting.
+
+sensor values are recorded here and set values from maps.h to actuate solenoids are passed towards.
+
+#### gearchangeDown
+function to handle gear number logic downwards and kicking switchGearStart to proceed with shifting.
+
+#### decideGear
+
+
 ### sensors
 ### ui
 ### misc
