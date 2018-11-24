@@ -10,14 +10,17 @@ Most important aspects of "input" module is to user input to figure out user req
 #### pollstick
 Code is written for W202 electronic gearstick, W210 stick without tiptronic behaves in exactly similar fashion.
 This is simple bit-read from digital input, usually five wires coming in PCB, four bits for stick position and one for switch position.
+
 When stick is brought to P, gear state and shiftBlocker safeties are reset.
 On every stick movement garageShift flag is updated accordingly, this only essential on PRND shifts.
 There is a digital switch in gearstick unit, which can be used in simple commands like, turning stick control on/off, turning automatic shifting on/off and so.
+
 End result of stick shuffle is updated wantedGear, which tells core functions to act accordingly.
 
 #### gearUp
 Simple function to up a gear with shiftBlocker safety to avoid shift during shift.
 Asks core function gearchangeUp to initiate shift.
+
 #### gearDown
 As above, but in different direction.
 
@@ -27,11 +30,14 @@ Reads input and simply asks functions above to do their job.
 
 #### hornOn
 Turns horn on.
+
 #### hornOff
 Turns horn off, reason why there are here is that in my project I have had to use original horn wiring for powering MCU, so I need to be able to trigger horn here.
 
 #### boostControl
-boost pressure control solenoid function, uses PID algorithm to determine proper opening of solenoid to maintain / to get into determined target, which is provided by sensors.curBoostLim, which is calculated by engine temp according to gear we are running on. Also during the shifts this function is responsible for dropping boost target as defined in config.boostDrop.
+boost pressure control solenoid function, uses PID algorithm to determine proper opening of solenoid to maintain / to get into determined target, which is provided by sensors.curBoostLim, which is calculated by engine temp according to gear we are running on. 
+
+Also during the shifts this function is responsible for dropping boost target as defined in config.boostDrop.
 
 #### fuelControl
 this function controls fuel pumps, in this example they are turned on after determined RPM limit in config.fuelMaxRPM and also turned off when engine RPM is lower than defined limit.
@@ -41,6 +47,7 @@ Main function of input-module, here are several fast paced responsibilities, bas
 
 #### adaptSPC
 is used to adaptive SPC, which is used to "teach" controller different pressure settings during the drive.
+
 I haven't tested this for a while, but basically it should work in way that if you encouter too harsh shift, you press adaptSPC up/down and shift next gear which records the change for previous change into controllers EEPROM.
 Hacky as fk, I would recommend editing maps.h for this just to be sure whats happening and where.
 
