@@ -89,7 +89,22 @@ sensor values are recorded here and set values from maps.h to actuate solenoids 
 function to handle gear number logic downwards and kicking switchGearStart to proceed with shifting.
 
 #### decideGear
+Automatic shifting logic, with or without evalGear
 
+#### evaluateGear
+Calculates actual true gear used in transmission by readin n2/n3 sensors and abs sensor to determine ratio and asking gear from gearFromRatio.
+
+#### gearFromRatio
+Determines gear based on given ratio
+
+#### ratioFromGear
+Determines ratio based on given gear
+
+#### getGearSlip
+Calculates max gear slippage by storing max/min ratios on each gear.
+
+#### faultMon
+Simple fault monitor skeleton to provide different fault scenarios.
 
 ### sensors
 ### ui
